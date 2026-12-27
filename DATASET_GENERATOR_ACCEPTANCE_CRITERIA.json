@@ -1,0 +1,36 @@
+{
+  "title": "DatasetGeneratorAcceptanceCriteria",
+  "version": "2.0.0",
+  "criteria": [
+    {
+      "id": "AC-01",
+      "name": "Zero Source Recycling",
+      "description": "100% of source records must be unique. No cyclic modulo indexing.",
+      "threshold": "0% recycled sources"
+    },
+    {
+      "id": "AC-02",
+      "name": "Zero Translation Duplication",
+      "description": "Target translations must be unique and contextually mapped, not hardcoded strings per genre.",
+      "threshold": "Duplicate pair rate < 0.1%"
+    },
+    {
+      "id": "AC-03",
+      "name": "Computed Quality Scoring",
+      "description": "Quality scores must be computed from semantic and linguistic evaluation engines, never hardcoded.",
+      "threshold": "100% computed scores with verifiable evidence"
+    },
+    {
+      "id": "AC-04",
+      "name": "Zero-Thai Compliance",
+      "description": "No Thai characters (U+0E00-U+0E7F) present in any dataset record or deliverable.",
+      "threshold": "0 occurrences"
+    },
+    {
+      "id": "AC-05",
+      "name": "Metadata Completeness",
+      "description": "All records must include valid provenance, review status, and populated terminology fields.",
+      "threshold": "100% schema compliance"
+    }
+  ]
+}

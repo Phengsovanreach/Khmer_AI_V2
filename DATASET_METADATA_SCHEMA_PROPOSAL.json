@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DatasetRecordMetadata",
+  "type": "object",
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "description": "Unique identifier for the record."
+    },
+    "source_text": {
+      "type": "string",
+      "description": "Chinese source text."
+    },
+    "target_text": {
+      "type": "string",
+      "description": "Khmer translation text."
+    },
+    "genre": {
+      "type": "string",
+      "description": "Genre category."
+    },
+    "quality_score": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Computed quality score based on verifiable evaluation metrics."
+    },
+    "terminology": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "List of terminology items used."
+    },
+    "character_id": {
+      "type": ["string", "null"],
+      "description": "Character metadata if applicable."
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "source_id": { "type": "string" },
+        "synthetic": { "type": "boolean" },
+        "author_type": { "type": "string" },
+        "pipeline_version": { "type": "string" }
+      },
+      "required": ["source_id", "synthetic", "author_type", "pipeline_version"]
+    },
+    "review_status": {
+      "type": "string",
+      "enum": ["pending", "auto_approved", "human_approved", "rejected"]
+    }
+  },
+  "required": ["record_id", "source_text", "target_text", "genre", "quality_score", "provenance", "review_status"]
+}
